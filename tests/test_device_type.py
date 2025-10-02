@@ -1,4 +1,4 @@
-from totalsegmentator.bin.TotalSegmentator import validate_device_type
+from TumorSeg.bin.TotalSegmentator import validate_device_type
 import unittest
 import argparse
 class TestValidateDeviceType(unittest.TestCase):

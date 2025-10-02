@@ -14,14 +14,14 @@ from tqdm import tqdm
 from matplotlib import pyplot as plt
 from scipy.ndimage import binary_dilation
 
-from totalsegmentator.resampling import change_spacing
-from totalsegmentator.postprocessing import keep_largest_blob, remove_small_blobs
-from totalsegmentator.registration import calc_transform, apply_transform
-from totalsegmentator.python_api import totalsegmentator
-from totalsegmentator.nifti_ext_header import load_multilabel_nifti
-from totalsegmentator.serialization_utils import decompress_and_deserialize, filestream_to_nifti, serialize_and_compress, convert_to_serializable, nib_load_eager, NumpyJsonEncoder
-from totalsegmentator.dicom_io import dcm_to_nifti
-from totalsegmentator.config import send_usage_stats_application
+from TumorSeg.resampling import change_spacing
+from TumorSeg.postprocessing import keep_largest_blob, remove_small_blobs
+from TumorSeg.registration import calc_transform, apply_transform
+from TumorSeg.python_api import TumorSeg
+from TumorSeg.nifti_ext_header import load_multilabel_nifti
+from TumorSeg.serialization_utils import decompress_and_deserialize, filestream_to_nifti, serialize_and_compress, convert_to_serializable, nib_load_eager, NumpyJsonEncoder
+from TumorSeg.dicom_io import dcm_to_nifti
+from TumorSeg.config import send_usage_stats_application
 
 
 # run models in python_api but does not work properly in e.g. streamlit or modal

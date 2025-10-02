@@ -22,9 +22,9 @@ import numpy as np
 import torch
 import nnunetv2
 
-from totalsegmentator.python_api import totalsegmentator
-from totalsegmentator.map_to_binary import class_map
-from totalsegmentator.excel import set_xlsx_column_width_to_content
+from TumorSeg.python_api import TumorSeg
+from TumorSeg.map_to_binary import class_map
+from TumorSeg.excel import set_xlsx_column_width_to_content
 from resources.evaluate import calc_metrics
 
 """

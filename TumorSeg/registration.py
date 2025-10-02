@@ -5,7 +5,7 @@ import numpy as np
 # pip install antspyx
 import ants
 
-from totalsegmentator.resampling import change_spacing
+from TumorSeg.resampling import change_spacing
 
 
 def calc_transform(moving_image_nib, fixed_image_nib, transform_type="Rigid", aff_metric="mattes", 

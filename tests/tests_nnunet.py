@@ -8,8 +8,8 @@ from pathlib import Path
 
 import nibabel as nib
 
-from totalsegmentator.python_api import totalsegmentator
-from totalsegmentator.libs import download_pretrained_weights
+from TumorSeg.python_api import TumorSeg
+from TumorSeg.libs import download_pretrained_weights
 
 """
 To run these tests do

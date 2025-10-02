@@ -11,7 +11,7 @@ from nibabel import FileHolder, Nifti1Image
 import numpy as np
 import blosc
 
-from totalsegmentator.nifti_ext_header import load_multilabel_nifti, add_label_map_to_nifti
+from TumorSeg.nifti_ext_header import load_multilabel_nifti, add_label_map_to_nifti
 
 
 class NumpyJsonEncoder(json.JSONEncoder):

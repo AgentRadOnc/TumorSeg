@@ -4,8 +4,8 @@ import sys
 from pathlib import Path
 import argparse
 
-from totalsegmentator.libs import download_pretrained_weights
-from totalsegmentator.config import setup_totalseg, set_config_key
+from TumorSeg.libs import download_pretrained_weights
+from TumorSeg.config import setup_totalseg, set_config_key
 
 
 def main():

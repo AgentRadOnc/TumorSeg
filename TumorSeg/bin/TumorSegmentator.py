@@ -3,7 +3,7 @@ import argparse
 import importlib.metadata
 from pathlib import Path
 import re
-from totalsegmentator.python_api import totalsegmentator, validate_device_type_api
+from TumorSeg.python_api import tumorsegmentator, validate_device_type_api
 
 
 def validate_device_type(value):
@@ -54,18 +54,9 @@ def main():
 
     # cerebral_bleed: Intracerebral hemorrhage
     # liver_vessels: hepatic vessels
-    parser.add_argument("-ta", "--task", choices=["total", "body", "body_mr", "vertebrae_mr",
-                        "lung_vessels", "cerebral_bleed", "hip_implant", "coronary_arteries",
-                        "pleural_pericard_effusion", "test",
-                        "appendicular_bones", "appendicular_bones_mr", "tissue_types", "heartchambers_highres",
-                        "face", "vertebrae_body", "total_mr", "tissue_types_mr", "tissue_4_types", "face_mr",
-                        "head_glands_cavities", "head_muscles", "headneck_bones_vessels", "headneck_muscles",
-                        "brain_structures", "liver_vessels", "oculomotor_muscles",
-                        "thigh_shoulder_muscles", "thigh_shoulder_muscles_mr", "lung_nodules", "kidney_cysts", 
-                        "breasts", "ventricle_parts", "aortic_sinuses", "liver_segments", "liver_segments_mr",
-                        "total_highres_test", "craniofacial_structures", "abdominal_muscles", "teeth"],
+    parser.add_argument("-ta", "--task", choices=["lung_gtv+ctv"],
                         help="Select which model to use. This determines what is predicted.",
-                        default="total")
+                        default="lung_gtv+ctv")
 
     parser.add_argument("-rs", "--roi_subset", type=str, nargs="+",
                         help="Define a subset of classes to save (space separated list of class names). If running 1.5mm model, will only run the appropriate models for these rois.")
@@ -152,7 +143,7 @@ def main():
 
     args = parser.parse_args()
 
-    totalsegmentator(args.input, args.output, args.ml, args.nr_thr_resamp, args.nr_thr_saving,
+    tumorsegmentator(args.input, args.output, args.ml, args.nr_thr_resamp, args.nr_thr_saving,
                      args.fast, args.nora_tag, args.preview, args.task, args.roi_subset,
                      args.statistics, args.radiomics, args.crop_path, args.body_seg,
                      args.force_split, args.output_type, args.quiet, args.verbose, args.test, args.skip_saving,

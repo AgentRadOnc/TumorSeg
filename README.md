@@ -203,7 +203,7 @@ If you want to reduce memory consumption you can use the following options:
 You can run totalsegmentator via Python:
 ```python
 import nibabel as nib
-from totalsegmentator.python_api import totalsegmentator
+from TumorSeg.python_api import TumorSeg
 
 if __name__ == "__main__":
     # option 1: provide input and output as file paths
@@ -218,7 +218,7 @@ You can see all available arguments [here](https://github.com/wasserth/TotalSegm
 
 The segmentation image contains the names of the classes in the extended header. If you want to load this additional header information you can use the following code (requires `pip install xmltodict`):
 ```python
-from totalsegmentator.nifti_ext_header import load_multilabel_nifti
+from TumorSeg.nifti_ext_header import load_multilabel_nifti
 
 segmentation_nifti_img, label_map_dict = load_multilabel_nifti(image_path)
 ```

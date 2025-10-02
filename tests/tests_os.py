@@ -7,7 +7,7 @@ import subprocess
 
 import nibabel as nib
 
-from totalsegmentator.python_api import totalsegmentator
+from TumorSeg.python_api import TumorSeg
 
 """
 To run these tests do

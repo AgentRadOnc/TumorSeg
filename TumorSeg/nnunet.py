@@ -22,11 +22,11 @@ from nibabel.nifti1 import Nifti1Image
 # from p_tqdm import p_map
 import torch
 
-from totalsegmentator.libs import nostdout
+from TumorSeg.libs import nostdout
 
 # --- monkey-patch snippet (custom trainers) --- #
 from nnunetv2.utilities.find_class_by_name import recursive_find_python_class
-from totalsegmentator.custom_trainers import nnUNetTrainer_MOSAIC_1k_QuarterLR_NoMirroring
+from TumorSeg.custom_trainers import nnUNetTrainer_MOSAIC_1k_QuarterLR_NoMirroring
 def recursive_find_python_class_custom(folder: str, class_name: str, current_module: str):
     if class_name == "nnUNetTrainer_MOSAIC_1k_QuarterLR_NoMirroring":
         return nnUNetTrainer_MOSAIC_1k_QuarterLR_NoMirroring
@@ -45,19 +45,19 @@ from nnunetv2.inference.predict_from_raw_data import nnUNetPredictor
 
 from nnunetv2.utilities.file_path_utilities import get_output_folder
 
-from totalsegmentator.map_to_binary import class_map, class_map_5_parts, class_map_parts_mr, class_map_parts_headneck_muscles
-from totalsegmentator.map_to_binary import map_taskid_to_partname_mr, map_taskid_to_partname_ct, map_taskid_to_partname_headneck_muscles
-from totalsegmentator.alignment import as_closest_canonical_nifti, undo_canonical_nifti
-from totalsegmentator.alignment import as_closest_canonical, undo_canonical
-from totalsegmentator.resampling import change_spacing
-from totalsegmentator.libs import combine_masks, compress_nifti, check_if_shape_and_affine_identical, reorder_multilabel_like_v1
-from totalsegmentator.dicom_io import dcm_to_nifti, save_mask_as_rtstruct
-from totalsegmentator.cropping import crop_to_mask_nifti, undo_crop_nifti
-from totalsegmentator.cropping import crop_to_mask, undo_crop
-from totalsegmentator.postprocessing import remove_outside_of_mask, extract_skin, remove_auxiliary_labels
-from totalsegmentator.postprocessing import keep_largest_blob_multilabel, remove_small_blobs_multilabel
-from totalsegmentator.nifti_ext_header import save_multilabel_nifti, add_label_map_to_nifti
-from totalsegmentator.statistics import get_basic_statistics
+from TumorSeg.map_to_binary import class_map, class_map_5_parts, class_map_parts_mr, class_map_parts_headneck_muscles
+from TumorSeg.map_to_binary import map_taskid_to_partname_mr, map_taskid_to_partname_ct, map_taskid_to_partname_headneck_muscles
+from TumorSeg.alignment import as_closest_canonical_nifti, undo_canonical_nifti
+from TumorSeg.alignment import as_closest_canonical, undo_canonical
+from TumorSeg.resampling import change_spacing
+from TumorSeg.libs import combine_masks, compress_nifti, check_if_shape_and_affine_identical, reorder_multilabel_like_v1
+from TumorSeg.dicom_io import dcm_to_nifti, save_mask_as_rtstruct
+from TumorSeg.cropping import crop_to_mask_nifti, undo_crop_nifti
+from TumorSeg.cropping import crop_to_mask, undo_crop
+from TumorSeg.postprocessing import remove_outside_of_mask, extract_skin, remove_auxiliary_labels
+from TumorSeg.postprocessing import keep_largest_blob_multilabel, remove_small_blobs_multilabel
+from TumorSeg.nifti_ext_header import save_multilabel_nifti, add_label_map_to_nifti
+from TumorSeg.statistics import get_basic_statistics
 
 # Hide nnunetv2 warning: Detected old nnU-Net plans format. Attempting to reconstruct network architecture...
 warnings.filterwarnings("ignore", category=UserWarning, module="nnunetv2")
@@ -279,6 +279,10 @@ def nnUNetv2_predict(dir_in, dir_out, task_id, model="3d_fullres", folds=None,
         use_folds=folds,
         checkpoint_name=chk,
     )
+
+    # Ensure file_ending matches the .nii.gz files we're saving
+    predictor.dataset_json['file_ending'] = '.nii.gz'
+
     # new nnunetv2 feature: keep dir_out empty to return predictions as return value
     predictor.predict_from_files(dir_in, dir_out,
                                  save_probabilities=save_probabilities, overwrite=not continue_prediction,
@@ -330,7 +334,7 @@ def nnUNet_predict_image(file_in: Union[str, Path, Nifti1Image], file_out, task_
                          device="cuda", exclude_masks_at_border=True, no_derived_masks=False,
                          v1_order=False, stats_aggregation="mean", remove_small_blobs=False,
                          normalized_intensities=False, nnunet_resampling=False,
-                         save_probabilities=None, cascade=None, remove_outside_mask=None, remove_outside_dilation=None):
+                         save_probabilities=None, cascade=None, remove_outside_mask=None, remove_outside_dilation=None, plans="nnUNetPlans"):
     """
     crop: string or a nibabel image
     resample: None or float (target spacing for all dimensions) or list of floats
@@ -485,6 +489,7 @@ def nnUNet_predict_image(file_in: Union[str, Path, Nifti1Image], file_out, task_
         nr_voxels_thr = 512*512*900
         # nr_voxels_thr = 256*256*900
         img_parts = ["s01"]
+
         ss = img_in_rsp.shape
         # If image to big then split into 3 parts along z axis. Also make sure that z-axis is at least 200px otherwise
         # splitting along it does not really make sense.
@@ -549,7 +554,7 @@ def nnUNet_predict_image(file_in: Union[str, Path, Nifti1Image], file_out, task_
                         nnUNetv2_predict(tmp_dir, tmp_dir, tid, model, folds, trainer, tta,
                                          nr_threads_resampling, nr_threads_saving,
                                          device=device, quiet=quiet, step_size=step_size,
-                                         save_probabilities_path=save_probabilities)
+                                         save_probabilities_path=save_probabilities, plans=plans)
                     # iterate over models (different sets of classes)
                     for img_part in img_parts:
                         (tmp_dir / f"{img_part}.nii.gz").rename(tmp_dir / "parts" / f"{img_part}_{tid}.nii.gz")
@@ -571,7 +576,7 @@ def nnUNet_predict_image(file_in: Union[str, Path, Nifti1Image], file_out, task_
                     nnUNetv2_predict(tmp_dir, tmp_dir, task_id, model, folds, trainer, tta,
                                      nr_threads_resampling, nr_threads_saving,
                                      device=device, quiet=quiet, step_size=step_size,
-                                     save_probabilities_path=save_probabilities)
+                                     save_probabilities_path=save_probabilities, plans=plans)
             # elif test == 2:
             #     print("WARNING: Using reference seg instead of prediction for testing.")
             #     shutil.copy(Path("tests") / "reference_files" / "example_seg_fast.nii.gz", tmp_dir / f"s01.nii.gz")
@@ -587,6 +592,7 @@ def nnUNet_predict_image(file_in: Union[str, Path, Nifti1Image], file_out, task_
             combined_img[:,:,third:third*2] = nib.load(tmp_dir / "s02.nii.gz").get_fdata()[:,:,margin-1:-margin]
             combined_img[:,:,third*2:] = nib.load(tmp_dir / "s03.nii.gz").get_fdata()[:,:,margin-1:]
             nib.save(nib.Nifti1Image(combined_img, img_in_rsp.affine), tmp_dir / "s01.nii.gz")
+
 
         img_pred = nib.load(tmp_dir / "s01.nii.gz")
 
@@ -620,7 +626,7 @@ def nnUNet_predict_image(file_in: Union[str, Path, Nifti1Image], file_out, task_
             if not quiet: print(f"  Removed in {time.time() - st:.2f}s")
 
         if preview:
-            from totalsegmentator.preview import generate_preview
+            from TumorSeg.preview import generate_preview
             # Generate preview before upsampling so it is faster and still in canonical space
             # for better orientation.
             if not quiet: print("Generating preview...")

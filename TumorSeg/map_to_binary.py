@@ -1,5 +1,9 @@
 class_map = {
 
+    "lung_gtv+ctv": {
+        1: "gtv+ctv",
+    },
+
     # classes of old TotalSegmentator v1
     "total_v1": {
         1: "spleen",

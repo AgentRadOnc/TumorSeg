@@ -7,8 +7,8 @@ import subprocess
 import nibabel as nib
 import numpy as np
 
-from totalsegmentator.map_to_binary import class_map_5_parts
-from totalsegmentator.libs import combine_masks
+from TumorSeg.map_to_binary import class_map_5_parts
+from TumorSeg.libs import combine_masks
 
 
 def main():

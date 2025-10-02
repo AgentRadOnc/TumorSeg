@@ -13,8 +13,8 @@ import xgboost as xgb
 import nibabel as nib
 import numpy as np
 
-from totalsegmentator.python_api import totalsegmentator
-from totalsegmentator.config import send_usage_stats_application
+from TumorSeg.python_api import TumorSeg
+from TumorSeg.config import send_usage_stats_application
 
 """
 Additional requirements for this script:

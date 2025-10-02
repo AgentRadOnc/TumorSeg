@@ -15,9 +15,9 @@ import requests
 import numpy as np
 import nibabel as nib
 
-from totalsegmentator.map_to_binary import class_map, class_map_5_parts, commercial_models
-from totalsegmentator.config import get_totalseg_dir, get_weights_dir, is_valid_license, has_valid_license, has_valid_license_offline, get_version
-from totalsegmentator.nifti_ext_header import load_multilabel_nifti
+from TumorSeg.map_to_binary import class_map, class_map_5_parts, commercial_models
+from TumorSeg.config import get_totalseg_dir, get_weights_dir, is_valid_license, has_valid_license, has_valid_license_offline, get_version
+from TumorSeg.nifti_ext_header import load_multilabel_nifti
 """
 Helpers to suppress stdout prints from nnunet
 https://stackoverflow.com/questions/2828953/silence-the-stdout-of-a-function-in-python-without-trashing-sys-stdout-and-resto

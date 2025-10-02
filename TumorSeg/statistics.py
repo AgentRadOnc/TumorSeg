@@ -12,7 +12,7 @@ from nibabel.nifti1 import Nifti1Image
 from tqdm import tqdm
 import numpy.ma as ma
 
-from totalsegmentator.map_to_binary import class_map
+from TumorSeg.map_to_binary import class_map
 
 
 def get_radiomics_features(seg_file, img_file="ct.nii.gz"):
